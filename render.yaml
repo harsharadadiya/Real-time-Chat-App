@@ -1,0 +1,30 @@
+# Render Blueprint for the Relay API (Express + Socket.io).
+# Render → New → Blueprint → pick your GitHub repo. Render reads this file.
+# Values marked "sync: false" are secrets: Render asks you to type them in.
+services:
+  - type: web
+    name: relay-chat-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI # MongoDB Atlas connection string (with /relay-chat before the ?)
+        sync: false
+      - key: JWT_SECRET # Render creates a long random secret for you
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL # your Vercel address, e.g. https://relay-chat.vercel.app (no slash at the end)
+        sync: false
+      - key: CLOUDINARY_URL # cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: relay-chat

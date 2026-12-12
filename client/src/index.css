@@ -1,0 +1,128 @@
+/*
+  Layer order: MUI styles go in the "mui" layer, BEFORE Tailwind utilities,
+  so a Tailwind class always wins over an MUI default.
+*/
+@layer theme, base, mui, components, utilities;
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* ---------- Design tokens (shared by Tailwind, shadcn/ui and the MUI theme) ---------- */
+:root {
+  --radius: 0.75rem;
+  --background: #eef0f4; /* app + chat backdrop */
+  --foreground: #161925; /* ink */
+  --card: #ffffff;
+  --card-foreground: #161925;
+  --popover: #ffffff;
+  --popover-foreground: #161925;
+  --primary: #2f44ff; /* cobalt – your messages, buttons */
+  --primary-foreground: #ffffff;
+  --secondary: #e7e9ef;
+  --secondary-foreground: #161925;
+  --muted: #f3f4f7;
+  --muted-foreground: #646b7e;
+  --accent: #e8ebff; /* selected chat */
+  --accent-foreground: #1e2bb8;
+  --online: #18a957;
+  --destructive: #d93a3a;
+  --border: #e1e4ea;
+  --input: #d5d9e2;
+  --ring: #2f44ff;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-online: var(--online);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overscroll-behavior: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  /* The chat backdrop: a very light dot grid, so bubbles float on something */
+  .chat-backdrop {
+    background-color: var(--background);
+    background-image: radial-gradient(rgb(22 25 37 / 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Typing indicator: three dots that bounce one after another */
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.45;
+    animation: typing-bounce 1.2s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 0.9;
+  }
+}
